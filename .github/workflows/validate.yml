@@ -1,0 +1,24 @@
+name: validate
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate skill files
+        run: |
+          set -e
+          test -f SKILL.md
+          test -f README.md
+          test -f LICENSE
+          test -f evals/cases.yaml
+          grep -q '^name:' SKILL.md
+          grep -q '^description:' SKILL.md
+          test "$(grep -c -- '- id:' evals/cases.yaml)" -eq 10
