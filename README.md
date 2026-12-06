@@ -20,14 +20,39 @@ An LLM agent is not a workflow with a model bolted on. It decides which tool to 
 
 Trigger phrases: "design an AI agent", "agent that replies to enquiries", "agent that triages tickets", "agent guardrails".
 
+## Works with
+
+Claude Code, OpenAI Codex, OpenCode, and any Agent Skills-compatible tool.
+
 ## Install
 
 This is a text-only Agent Skill. It needs no API keys, scripts, or services.
+
+| Tool | User-level install | Project-level install |
+|---|---|---|
+| Claude Code | `~/.claude/skills/ai-agent-spec` | `.claude/skills/ai-agent-spec` |
+| OpenAI Codex | `~/.agents/skills/ai-agent-spec` | `.agents/skills/ai-agent-spec` |
+| OpenCode | `~/.config/opencode/skills/ai-agent-spec` | `.opencode/skills/ai-agent-spec` |
+| Other Agent Skills tools | your tool's skills directory | your project's skills directory |
 
 ### Claude Code
 
 ```bash
 git clone https://github.com/Kohimedia/ai-agent-spec.git ~/.claude/skills/ai-agent-spec
+```
+
+### OpenAI Codex
+
+```bash
+git clone https://github.com/Kohimedia/ai-agent-spec.git ~/.agents/skills/ai-agent-spec
+```
+
+Older Codex builds read `~/.codex/skills/ai-agent-spec` instead. If Codex does not
+detect the skill, enable skills in `~/.codex/config.toml`:
+
+```toml
+[features]
+skills = true
 ```
 
 ### OpenCode
@@ -68,7 +93,7 @@ Autonomy: draft-with-approval. Guardrails: no dietary-allergy advice beyond list
 This skill ships with 10 cases: 6 normal, 2 edge, 2 adversarial. See
 `evals/README.md` and `evals/results/summary.md`.
 
-Status: needs review — 8/10 cases, mean score 80.1.
+Status: passed 10/10 cases (mean score 97.4) on 2026-12-06.
 
 ## Regional notes
 
